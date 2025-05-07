@@ -32,3 +32,21 @@ void setup() {
   controller.begin();
   controller.setMacAddress(macAddress);  // MAC adresini buraya girin
 }
+
+## Joystick Verilerinin Okunması
+
+`loop()` fonksiyonu, sürekli olarak bağlantı durumunu kontrol eder ve joystick verilerini işler:
+
+- `onLoop()` fonksiyonu ile bağlantı durumu sürekli güncellenir.  
+- `isConnected()` fonksiyonu, kontrolcünün bağlı olup olmadığını kontrol eder.  
+- Joystick verileri okunarak seri port ekranına yazdırılır.  
+- Bağlantı yoksa, `"Xbox controller bağlı değil"` mesajı görüntülenir.
+
+Joystick verileri **1000 ms (1 saniye)** aralıklarla okunarak seri port ekranına yazdırılır.
+
+### Bağlantı Kesilirse
+
+Bağlantı kesildiğinde, ESP32 şu mesajı verir:
+
+```text
+Xbox controller bağlı değil.
